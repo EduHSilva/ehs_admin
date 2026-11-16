@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive, ref, watch } from 'vue'
-import { mdiAccount, mdiLogoutVariant, mdiMail } from '@mdi/js'
+import { mdiAccount, mdiLock, mdiLogoutVariant, mdiMail } from '@mdi/js'
 import SectionMain from '../components/SectionMain.vue'
 import CardBox from '../components/CardBox.vue'
 import FormField from '../components/FormField.vue'
@@ -12,7 +12,7 @@ import UserCard from '../components/UserCard.vue'
 import LayoutAuthenticated from '../layouts/LayoutAuthenticated.vue'
 import SectionTitleLineWithButton from '../components/SectionTitleLineWithButton.vue'
 import { clientsStore } from '../stores/clientsStore'
-import { getUser, logoutAllSessions, updateStoredUser } from '../services/auth'
+import { changePassword, getUser, logoutAllSessions, updateStoredUser } from '../services/auth'
 
 const router = useRouter()
 const session = getUser()
@@ -65,6 +65,53 @@ async function submit() {
   if (saved) {
     updateStoredUser({ username, email })
     successMessage.value = 'Dados atualizados com sucesso.'
+  }
+}
+
+const passwordForm = reactive({ currentPassword: '', newPassword: '', confirmPassword: '' })
+const changingPassword = ref(false)
+const passwordError = ref('')
+const passwordSuccess = ref('')
+
+async function submitPassword() {
+  passwordError.value = ''
+  passwordSuccess.value = ''
+
+  const { currentPassword, newPassword, confirmPassword } = passwordForm
+
+  if (!currentPassword || !newPassword || !confirmPassword) {
+    passwordError.value = 'Preencha a senha atual, a nova senha e a confirmação.'
+    return
+  }
+
+  if (newPassword.length < 8) {
+    passwordError.value = 'A nova senha deve ter ao menos 8 caracteres.'
+    return
+  }
+
+  if (newPassword !== confirmPassword) {
+    passwordError.value = 'A confirmação não confere com a nova senha.'
+    return
+  }
+
+  if (newPassword === currentPassword) {
+    passwordError.value = 'A nova senha deve ser diferente da atual.'
+    return
+  }
+
+  changingPassword.value = true
+
+  try {
+    await changePassword({ currentPassword, newPassword })
+    passwordForm.currentPassword = ''
+    passwordForm.newPassword = ''
+    passwordForm.confirmPassword = ''
+    passwordSuccess.value = 'Senha alterada com sucesso. As demais sessões foram encerradas.'
+  } catch (error) {
+    passwordError.value =
+      error?.response?.data?.message || error?.message || 'Não foi possível alterar a senha.'
+  } finally {
+    changingPassword.value = false
   }
 }
 
@@ -138,6 +185,62 @@ async function endSessions() {
               color="info"
               label="Salvar alterações"
               :disabled="saving || store.isLoading"
+            />
+          </BaseButtons>
+        </template>
+      </CardBox>
+
+      <CardBox class="mt-6" is-form @submit.prevent="submitPassword">
+        <h3 class="mb-2 text-lg font-semibold">Senha</h3>
+        <p class="mb-5 text-sm text-zinc-600 dark:text-zinc-300">
+          A troca de senha encerra as sessões abertas nos outros dispositivos. Esta continua ativa.
+        </p>
+
+        <NotificationBar v-if="passwordError" color="danger" class="mb-5">
+          {{ passwordError }}
+        </NotificationBar>
+        <NotificationBar v-if="passwordSuccess" color="success" class="mb-5">
+          {{ passwordSuccess }}
+        </NotificationBar>
+
+        <FormField label="Senha atual">
+          <FormControl
+            v-model="passwordForm.currentPassword"
+            :icon="mdiLock"
+            type="password"
+            name="currentPassword"
+            required
+            autocomplete="current-password"
+          />
+        </FormField>
+        <FormField label="Nova senha" help="Mínimo de 8 caracteres.">
+          <FormControl
+            v-model="passwordForm.newPassword"
+            :icon="mdiLock"
+            type="password"
+            name="newPassword"
+            required
+            autocomplete="new-password"
+          />
+        </FormField>
+        <FormField label="Confirmar nova senha">
+          <FormControl
+            v-model="passwordForm.confirmPassword"
+            :icon="mdiLock"
+            type="password"
+            name="confirmPassword"
+            required
+            autocomplete="new-password"
+          />
+        </FormField>
+
+        <template #footer>
+          <BaseButtons>
+            <BaseButton
+              type="submit"
+              color="info"
+              label="Alterar senha"
+              :disabled="changingPassword"
             />
           </BaseButtons>
         </template>

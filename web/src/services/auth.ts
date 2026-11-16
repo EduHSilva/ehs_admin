@@ -87,6 +87,25 @@ export function updateStoredUser(partial: AuthUser) {
   localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ ...current, ...partial, token: undefined }))
 }
 
+export async function changePassword(payload: {
+  currentPassword: string
+  newPassword: string
+}) {
+  const token = getToken()
+
+  if (!token) {
+    throw new Error('Sessão inválida. Faça login novamente.')
+  }
+
+  const response = await authApi().put('/auth/password', payload, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  const user = response.data?.data as AuthUser
+
+  saveSession(user)
+  return user
+}
+
 export async function logoutAllSessions() {
   const token = getToken()
 

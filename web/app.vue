@@ -10,11 +10,11 @@ onMounted(() => darkModeStore.init())
 const description = 'Painel administrativo da EHS Solutions: usuários, empresas, e-mails e integrações.'
 
 useHead({
-  titleTemplate: (title) => (title ? `${title} · EHS Admin` : 'EHS Admin — Painel da EHS Solutions'),
+  titleTemplate: (title) => (title ? `${title} · Admin` : 'Admin — Painel da EHS Solutions'),
   meta: [
     { name: 'description', content: description },
     { name: 'theme-color', content: '#4F46E5' },
-    { name: 'apple-mobile-web-app-title', content: 'EHS Admin' },
+    { name: 'apple-mobile-web-app-title', content: 'Admin' },
   ],
   link: [
     { rel: 'icon', type: 'image/svg+xml', href: `${appBase}favicon.svg` },
@@ -25,7 +25,7 @@ useHead({
 })
 
 useSeoMeta({
-  ogTitle: 'EHS Admin — Painel da EHS Solutions',
+  ogTitle: 'Admin — Painel da EHS Solutions',
   ogDescription: description,
 })
 </script>

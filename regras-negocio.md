@@ -3,6 +3,12 @@
 > Painel administrativo da plataforma. Regras de autenticação e de plataforma:
 > `D:/Projetos/ehs_microservices/regras-negocio.md`.
 
+## Marca
+
+- Nome exibido: **Admin**, com descritivo "Admin — Painel da EHS Solutions" no título/PWA.
+- O selo "Desenvolvido por EHS Solutions" acompanha a landing `/app/`, que apresenta os
+  produtos sob a marca EHS.
+
 ## Acesso
 
 - Só entra no painel quem tem role `ADMIN`; o login usa `app: ADMIN`.
