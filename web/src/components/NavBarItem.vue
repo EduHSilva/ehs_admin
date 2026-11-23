@@ -110,7 +110,7 @@ const darkModeStore = useDarkModeStore()
         :class="{ 'transition-colors': !darkModeStore.isInProgress }"
       />
       <span
-        class="px-2"
+        class="min-w-0 px-2 break-words"
         :class="{
           'lg:hidden': item.isDesktopNoLabel && item.icon,
           'transition-colors': !darkModeStore.isInProgress,

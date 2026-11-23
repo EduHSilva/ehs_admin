@@ -137,6 +137,10 @@ export async function verifySession() {
       throw new Error('A sessao retornou dados de usuario invalidos.')
     }
 
+    // `/auth/me` renova o token (expiração deslizante).
+    if (user.token) {
+      localStorage.setItem(TOKEN_STORAGE_KEY, user.token)
+    }
     localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user))
     return user
   } catch {
