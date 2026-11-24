@@ -60,18 +60,21 @@ const componentClass = computed(() => {
     'focus:outline-hidden',
     useDarkModeStore().isInProgress ? '' : 'transition-colors',
     'focus:ring-3',
+    'focus:outline-hidden',
     'border',
+    'text-[13px]',
+    'font-semibold',
     props.disabled ? 'cursor-not-allowed' : 'cursor-pointer',
     props.roundedFull ? 'rounded-full' : 'rounded-sm',
     getButtonColor(props.color, props.outline, !props.disabled, props.active),
   ]
 
   if (!props.label && props.icon) {
-    base.push('p-1')
+    base.push('h-10 w-10 p-0')
   } else if (props.small) {
-    base.push('text-sm', props.roundedFull ? 'px-3 py-1' : 'p-1')
+    base.push('h-9 px-3 text-[12.5px]')
   } else {
-    base.push('py-2', props.roundedFull ? 'px-6' : 'px-3')
+    base.push('h-10 px-4')
   }
 
   if (props.disabled) {

@@ -159,7 +159,7 @@ async function resendEmail() {
           help="A confirmação de e-mail ativa a conta; administradores podem liberar ou bloquear manualmente."
         >
           <div
-            class="flex h-12 items-center rounded-sm border border-zinc-700 bg-zinc-100 px-3 dark:bg-zinc-900"
+            class="flex h-10 items-center rounded-sm border border-line bg-paper-2 px-3 text-ink-soft"
           >
             {{ STATUS_LABELS[user.status] ?? user.status ?? '—' }}
           </div>
@@ -172,14 +172,14 @@ async function resendEmail() {
         </FormField>
         <FormField label="Empresa" help="A troca de empresa não é suportada pela API.">
           <div
-            class="flex h-12 items-center rounded-sm border border-zinc-700 bg-zinc-100 px-3 dark:bg-zinc-900"
+            class="flex h-10 items-center rounded-sm border border-line bg-paper-2 px-3 text-ink-soft"
           >
             {{ user.companyName || 'Sem empresa' }}
           </div>
         </FormField>
         <FormField label="Criado em">
           <div
-            class="flex h-12 items-center rounded-sm border border-zinc-700 bg-zinc-100 px-3 dark:bg-zinc-900"
+            class="flex h-10 items-center rounded-sm border border-line bg-paper-2 px-3 text-ink-soft"
           >
             {{ formatDate(user.createdDate) }}
           </div>

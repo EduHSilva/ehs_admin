@@ -31,8 +31,8 @@ const wrapperClass = computed(() => {
     <label
       v-if="label"
       :for="labelFor"
-      class="mb-2 block font-bold"
-      :class="{ 'text-red-600 dark:text-red-500': !!error }"
+      class="mb-2 block text-sm font-semibold text-ink"
+      :class="{ 'text-bad': !!error }"
       >{{ label }}</label
     >
     <div :class="wrapperClass">
@@ -40,8 +40,8 @@ const wrapperClass = computed(() => {
     </div>
     <div
       v-if="help || error"
-      class="mt-1 text-xs"
-      :class="error ? 'text-red-600 dark:text-red-500' : 'text-zinc-500 dark:text-zinc-400'"
+      class="mt-1.5 text-xs"
+      :class="error ? 'text-bad' : 'text-ink-soft'"
     >
       {{ error ?? help }}
     </div>

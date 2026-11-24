@@ -6,7 +6,7 @@ import CardBoxComponentFooter from '../components/CardBoxComponentFooter.vue'
 const props = defineProps({
   rounded: {
     type: String,
-    default: 'rounded-2xl',
+    default: 'rounded-lg',
   },
   flex: {
     type: String,
@@ -29,11 +29,13 @@ const componentClass = computed(() => {
   const base = [
     props.rounded,
     props.flex,
-    props.isModal ? 'dark:bg-zinc-900' : 'dark:bg-zinc-900/70',
+    'border border-line bg-card text-ink shadow-(--shadow-card)',
   ]
 
   if (props.isHoverable) {
-    base.push('hover:shadow-lg transition-shadow duration-500')
+    base.push(
+      'transition-[box-shadow,border-color] duration-300 hover:border-line-strong hover:shadow-(--shadow-pop)',
+    )
   }
 
   return base
@@ -48,7 +50,7 @@ const submit = (event) => {
   <component
     :is="isForm ? 'form' : 'div'"
     :class="componentClass"
-    class="flex bg-white"
+    class="flex"
     @submit="submit"
   >
     <slot v-if="hasComponentLayout" />

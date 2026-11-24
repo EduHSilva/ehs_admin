@@ -65,7 +65,7 @@ onUnmounted(() => {
 <template>
   <OverlayLayer v-if="value" @overlay-click="cancel">
     <CardBox
-      class="z-50 max-h-[calc(100dvh-(--spacing(40)))] w-11/12 animate-fade-in shadow-lg md:w-3/5 lg:w-2/5 xl:w-4/12"
+      class="z-50 max-h-[calc(100dvh-(--spacing(40)))] w-11/12 animate-fade-in shadow-(--shadow-pop) md:w-3/5 lg:w-2/5 xl:w-4/12"
       is-modal
       has-component-layout
       :is-form="isForm"

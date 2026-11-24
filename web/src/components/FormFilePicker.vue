@@ -95,7 +95,7 @@ const upload = (event) => {
     </label>
     <div
       v-if="showFilename"
-      class="rounded-r border border-zinc-200 bg-zinc-100 px-4 py-2 dark:border-zinc-700 dark:bg-zinc-800"
+      class="flex h-10 items-center rounded-r-sm border border-line border-l-0 bg-paper-2 px-4 text-sm text-ink-soft"
     >
       <span class="line-clamp-1 text-ellipsis">
         {{ file.name }}

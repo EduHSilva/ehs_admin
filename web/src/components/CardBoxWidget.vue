@@ -29,15 +29,20 @@ defineProps({
       <BaseButton :icon="mdiCog" icon-w="w-4" icon-h="h-4" color="lightDark" small />
     </BaseLevel>
     <BaseLevel mobile>
-      <div>
-        <h3 class="text-lg leading-tight text-zinc-500 dark:text-zinc-400">
-          {{ label }}
-        </h3>
-        <h1 class="text-3xl leading-tight font-semibold">
+      <div class="min-w-0">
+        <h3 class="eyebrow leading-tight">{{ label }}</h3>
+        <h1
+          class="mt-1.5 font-display text-[2rem] leading-none font-semibold tracking-[-0.025em] tabular-nums"
+        >
           <NumberDynamic :value="number" :prefix="prefix" :suffix="suffix" />
         </h1>
       </div>
-      <BaseIcon v-if="icon" :path="icon" size="48" w="" h="h-16" :class="color" />
+      <span
+        v-if="icon"
+        class="grid size-11 shrink-0 place-items-center rounded-sm bg-accent-soft text-accent"
+      >
+        <BaseIcon :path="icon" size="22" w="w-6" h="h-6" />
+      </span>
     </BaseLevel>
   </CardBox>
 </template>

@@ -61,26 +61,26 @@ const darkModeStore = useDarkModeStore()
       :class="{
         'transition-colors duration-200': !darkModeStore.isInProgress,
         'block size-5': ['radio', 'checkbox'].includes(type),
-        'rounded-sm': type === 'checkbox',
+        'rounded-xs': type === 'checkbox',
         'rounded-full': ['radio', 'switch'].includes(type),
-        'flex h-6 w-12 shrink-0 items-center p-0.5': type === 'switch',
-        'bg-zinc-200': type === 'switch' && !isChecked,
+        'flex h-6 w-11 shrink-0 items-center p-0.5': type === 'switch',
+        'bg-line': type === 'switch' && !isChecked,
         'border-4 bg-center bg-no-repeat': ['radio', 'checkbox'].includes(type) && isChecked,
         'bg-(image:--checkbox-checked)': type === 'checkbox' && isChecked,
         'bg-(image:--radio-checked)': type === 'radio' && isChecked,
-        'border-indigo-600 bg-indigo-600': isChecked,
-        'border-zinc-700 dark:bg-zinc-800': !isChecked,
+        'border-accent bg-accent': isChecked,
+        'border-line-strong bg-card': !isChecked,
       }"
     >
       <span
         v-if="type === 'switch'"
-        class="block h-5 w-5 rounded-full border bg-white"
+        class="block h-5 w-5 rounded-full border bg-card shadow-sm"
         :class="{
-          'transform-(--switch-checked) border-indigo-600': isChecked,
-          'border-zinc-700': !isChecked,
+          'transform-(--switch-checked) border-accent': isChecked,
+          'border-line-strong': !isChecked,
         }"
       />
     </span>
-    <span class="pl-2">{{ label }}</span>
+    <span class="pl-2 text-sm text-ink">{{ label }}</span>
   </label>
 </template>

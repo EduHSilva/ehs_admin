@@ -51,6 +51,16 @@ type EmailStats = {
   lastErrorTo: string | null
 }
 
+type EmailItem = {
+  id: string
+  userID?: string | null
+  emailFrom?: string | null
+  emailTo?: string | null
+  subject?: string | null
+  sentDate: string | null
+  status?: 'SENT' | 'ERROR' | null
+}
+
 function apiErrorMessage(error: any) {
   return (
     error?.response?.data?.message ||
@@ -81,6 +91,8 @@ export const clientsStore = defineStore('clientsStore', () => {
   const companiesMeta = ref<PageMeta>({ total: 0, page: 0, size: 10 })
   const stats = ref<Stats | null>(null)
   const emailStats = ref<EmailStats | null>(null)
+  const emails = ref<EmailItem[]>([])
+  const emailsMeta = ref<PageMeta>({ total: 0, page: 0, size: 10 })
   const error = ref('')
   const isLoading = ref(false)
   const lastUsersQuery = ref<ListQuery>({})
@@ -179,6 +191,34 @@ export const clientsStore = defineStore('clientsStore', () => {
     } catch (requestError) {
       error.value = apiErrorMessage(requestError)
       return false
+    }
+  }
+
+  async function fetchEmails(query: { page?: number; size?: number } = {}) {
+    error.value = ''
+    isLoading.value = true
+
+    try {
+      const result = await notificationsApi().get('/admin/emails', {
+        params: {
+          page: query.page ?? 0,
+          size: query.size ?? 10,
+        },
+      })
+      const data = result?.data?.data
+
+      emails.value = (data?.items ?? []) as EmailItem[]
+      emailsMeta.value = {
+        total: data?.total ?? 0,
+        page: data?.page ?? 0,
+        size: data?.size ?? query.size ?? 10,
+      }
+      return true
+    } catch (requestError) {
+      error.value = apiErrorMessage(requestError)
+      return false
+    } finally {
+      isLoading.value = false
     }
   }
 
@@ -400,6 +440,9 @@ export const clientsStore = defineStore('clientsStore', () => {
     fetchStats,
     emailStats,
     fetchEmailStats,
+    emails,
+    emailsMeta,
+    fetchEmails,
     companies,
     companiesMeta,
     fetchCompanies,

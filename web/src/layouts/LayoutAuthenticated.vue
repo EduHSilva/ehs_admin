@@ -67,7 +67,7 @@ const menuClick = (event, item) => {
   <div :class="{ 'overflow-x-hidden lg:overflow-visible': isAsideMobileExpanded }">
     <div
       :class="[isAsideLgActive ? layoutAsidePadding : '', mobileDrawerClass]"
-      class="min-h-screen w-full bg-zinc-50 pt-14 transition-(--transition-position) lg:w-auto dark:bg-zinc-800 dark:text-zinc-100"
+      class="min-h-screen w-full bg-paper pt-14 text-ink transition-(--transition-position) lg:w-auto"
     >
       <NavBar
         :menu="menuNavBar"
@@ -92,7 +92,7 @@ const menuClick = (event, item) => {
       </NavBar>
       <div
         v-if="isSearchExpanded && !isDesktop"
-        class="fixed inset-x-0 top-14 z-30 border-b border-zinc-200 bg-zinc-50 p-2 md:hidden dark:border-zinc-700 dark:bg-zinc-800"
+        class="fixed inset-x-0 top-14 z-30 border-b border-line bg-paper p-2 md:hidden"
       >
         <FormControl placeholder="Search (ctrl+k)" ctrl-k-focus transparent borderless />
       </div>

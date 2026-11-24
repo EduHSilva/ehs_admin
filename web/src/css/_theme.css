@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+/*
+  Tokens visuais do ehs_admin — "papel quente + headings serifados".
+  Neutros e semânticas vêm da base comum EHS; o accent é o "aço" do ehs_admin.
+
+  Os hex vivem SOMENTE aqui. No resto do projeto use os utilitários gerados
+  pelo @theme (bg-paper, text-ink, border-line, bg-accent, text-accent...)
+  ou as variáveis --color-* / --ui-*.
+*/
+
+/* Mapa de status (light/dark) lido pelo JS (charts, dropdowns). */
+:root {
+  color-scheme: light;
+  --chart-users: #40566b;
+  --chart-companies: #a9761c;
+}
+
+.dark {
+  color-scheme: dark;
+  --chart-users: #9fb8cc;
+  --chart-companies: #e3b96b;
+}
+
+@theme {
+  /* Tipografia */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  /* Raios */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Papel quente — light */
+  --color-paper: #f5f2ea;
+  --color-paper-2: #efe9dc;
+  --color-card: #fffdf8;
+  --color-ink: #26221c;
+  --color-ink-soft: #6b6459;
+  --color-ink-faint: #9a9284;
+  --color-line: #e7e0d3;
+  --color-line-strong: #d8cfbf;
+
+  /* Aço (accent do produto) */
+  --color-accent: #40566b;
+  --color-accent-strong: #2f4254;
+  --color-accent-soft: #e3e9ee;
+  --color-accent-ink: #ffffff;
+  --color-accent-border: #b9c6d1;
+
+  /* Semânticas */
+  --color-ok: #2f7d5b;
+  --color-ok-soft: #e5f2ea;
+  --color-bad: #b34a33;
+  --color-bad-soft: #fae8e1;
+  --color-warn: #a9761c;
+  --color-warn-soft: #f8efd8;
+
+  /* Sidebar escura nos dois temas */
+  --color-rail: #1a2621;
+  --color-rail-top: #22332b;
+  --color-rail-ink: #e9e5d9;
+  --color-rail-muted: #9daba2;
+  --color-rail-faint: #7f8b82;
+  --color-rail-accent: #a9c6d9;
+  --color-rail-accent-weak: #a9c6d9;
+  --color-rail-line: #2a3a34;
+
+  /* Nuxt-style primary (mantém --ui-* coerentes se algum utilitário usar) */
+  --color-primary-50: #f2f5f7;
+  --color-primary-100: #e3e9ee;
+  --color-primary-200: #c9d5df;
+  --color-primary-300: #b9c6d1;
+  --color-primary-400: #6c8499;
+  --color-primary-500: #4d6478;
+  --color-primary-600: #40566b;
+  --color-primary-700: #2f4254;
+  --color-primary-800: #263544;
+  --color-primary-900: #1d2935;
+  --color-primary-950: #121a21;
+
+  --color-ok-light: #e5f2ea;
+  --color-ok-deep: #2f7d5b;
+  --color-bad-light: #fae8e1;
+  --color-bad-deep: #b34a33;
+  --color-warn-light: #f8efd8;
+  --color-warn-deep: #a9761c;
+}
+
+/* ============================================================
+   Ponte para o template Admin One
+
+   Alguns utilitários genéricos do framework (zinc/indigo/white em dark:)
+   ainda existem nos componentes herdados. Em vez do cinza frio do
+   framework, eles passam a apontar para os tokens quentes por camada
+   (@theme), e os override de `.dark` ficam no fim do arquivo para vencer
+   o reset `*` que o próprio @theme gera.
+   ============================================================ */
+@theme {
+  --color-white: #fffdf8;
+  --color-zinc-50: #f5f2ea;
+  --color-zinc-100: #efe9dc;
+  --color-zinc-200: #e7e0d3;
+  --color-zinc-300: #d8cfbf;
+  --color-zinc-400: #b9b1a2;
+  --color-zinc-500: #9a9284;
+  --color-zinc-600: #7a7267;
+  --color-zinc-700: #57514a;
+  --color-zinc-800: #262720;
+  --color-zinc-900: #1e1f18;
+  --color-zinc-950: #16170f;
+
+  --color-indigo-100: #e3e9ee;
+  --color-indigo-200: #c9d5df;
+  --color-indigo-300: #b9c6d1;
+  --color-indigo-400: #6c8499;
+  --color-indigo-500: #4d6478;
+  --color-indigo-600: #40566b;
+  --color-indigo-700: #2f4254;
+  --color-indigo-900: #1d2935;
+
+  --color-emerald-500: #2f7d5b;
+  --color-emerald-600: #2f7d5b;
+  --color-emerald-700: #26654a;
+  --color-red-500: #b34a33;
+  --color-red-600: #b34a33;
+  --color-red-700: #963c28;
+  --color-yellow-500: #a9761c;
+  --color-yellow-600: #a9761c;
+  --color-yellow-700: #8c6115;
+}
+
+/* ============================================================
+   Sombras (suaves e quentes)
+   ============================================================ */
+:root {
+  --shadow-card: 0 1px 2px rgba(38, 34, 28, 0.04), 0 10px 30px rgba(38, 34, 28, 0.07);
+  --shadow-pop: 0 24px 60px -28px rgba(38, 34, 28, 0.45);
+  --shadow-rail: 0 30px 70px -30px rgba(13, 18, 15, 0.6);
+}
+
+.dark {
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
+  --shadow-rail: 0 30px 70px -30px rgba(0, 0, 0, 0.8);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scrollbar-color: var(--color-line-strong) var(--color-paper);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================
+   Utilitários próprios
+   ============================================================ */
+@utility surface-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-card);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+@utility fade-in {
+  animation: fade-in 0.25s ease-out;
+}
+
+@utility rail-gradient {
+  background: linear-gradient(176deg, var(--color-rail-top), var(--color-rail) 62%);
+}
+
+/* Rail ativo: barra de accent + gradiente suave. */
+@utility rail-item-active {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-rail-accent) 20%, transparent),
+    color-mix(in srgb, var(--color-rail-accent) 7%, transparent)
+  );
+  box-shadow: inset 2px 0 0 var(--color-rail-accent);
+  color: #fff;
+}
+
+@utility rail-item {
+  color: var(--color-rail-muted);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #fff;
+  }
+}
+
+@utility brand-tile {
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--color-rail-accent) 85%, #fff),
+    color-mix(in srgb, var(--color-rail-accent) 55%, var(--color-rail))
+  );
+  color: var(--color-accent-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 18px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Cabeçalho de página: identidade serifada + divisor quente. */
+@utility page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+/* Tags neutras por padrão: tinta a 6% + borda 1px. */
+@utility tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-ink) 6%, var(--color-card));
+  color: var(--color-ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Campos e botões: 40px de altura, raio 10px. */
+@utility control {
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-card);
+  color: var(--color-ink);
+  font: 400 14px var(--font-sans);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background-color 0.15s;
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+}
+
+/* ============================================================
+   Dark — overrides da ponte (precisam vencer o `* {}` do @theme)
+   ============================================================ */
+.dark {
+  --color-paper: #16170f;
+  --color-paper-2: #262720;
+  --color-card: #1e1f18;
+  --color-ink: #f1ecdf;
+  --color-ink-soft: #b6afa0;
+  --color-ink-faint: #8c8576;
+  --color-line: #2f3027;
+  --color-line-strong: #43443a;
+  --color-accent: #9fb8cc;
+  --color-accent-strong: #bdd1e0;
+  --color-accent-soft: #22303b;
+  --color-accent-ink: #0c161e;
+  --color-accent-border: #3b4d5c;
+  --color-rail: #0d120f;
+  --color-rail-top: #131b16;
+  --color-rail-ink: #ece8dc;
+  --color-rail-muted: #93a096;
+  --color-rail-faint: #728078;
+  --color-rail-accent: #a9c6d9;
+  --color-rail-accent-weak: #8fa9ba;
+  --color-rail-line: #1c2620;
+}
+
+/*
+  Escalas no dark. Vêm por último porque o @theme gera `* { --color-*: inicial }`
+  e o override precisa vencer essa camada em qualquer elemento.
+*/
+.dark {
+  --color-white: #f1ecdf;
+  --color-zinc-50: #16170f;
+  --color-zinc-100: #1e1f18;
+  --color-zinc-200: #2f3027;
+  --color-zinc-300: #43443a;
+  --color-zinc-400: #8c8576;
+  --color-zinc-500: #b6afa0;
+  --color-zinc-600: #b6afa0;
+  --color-zinc-700: #3a3b31;
+  --color-zinc-800: #262720;
+  --color-zinc-900: #1e1f18;
+  --color-zinc-950: #16170f;
+}

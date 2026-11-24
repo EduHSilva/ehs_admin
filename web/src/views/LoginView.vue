@@ -129,7 +129,7 @@ const submit = async () => {
   <LayoutGuest>
     <SectionFullScreen v-slot="{ cardClass }" bg="slateBlue">
       <CardBox
-        :class="[cardClass, 'max-w-md border border-zinc-200/80 dark:border-zinc-700']"
+        :class="[cardClass, 'max-w-md border-line-strong']"
         is-form
         @submit.prevent="submit"
       >
@@ -137,15 +137,15 @@ const submit = async () => {
           <div class="mb-4 flex justify-center">
             <EhsBrand />
           </div>
-          <h1 class="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-white">
+          <h1 class="font-display text-[1.65rem] leading-tight font-semibold tracking-[-0.025em]">
             Acesse o painel
           </h1>
-          <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+          <p class="mt-2 text-sm text-ink-soft">
             Administração da plataforma EHS Solutions
           </p>
         </div>
 
-        <p v-if="errorMessage" class="mb-6 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-700">
+        <p v-if="errorMessage" class="mb-6 rounded-sm border border-bad/25 bg-bad-soft p-3 text-sm text-bad">
           {{ errorMessage }}
         </p>
 
@@ -172,7 +172,7 @@ const submit = async () => {
         </FormField>
 
         <p class="mb-4 text-right text-sm">
-          <a href="/user/reset-password" class="text-indigo-600 hover:underline dark:text-indigo-400">
+          <a href="/user/reset-password" class="font-semibold text-accent hover:underline">
             Esqueci minha senha
           </a>
         </p>
@@ -187,13 +187,13 @@ const submit = async () => {
               :disabled="isSubmitting"
             />
             <template v-if="googleEnabled">
-              <div v-if="!googleFailed" class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-zinc-400">
-                <span class="h-px flex-1 bg-zinc-200 dark:bg-zinc-700" />
+              <div v-if="!googleFailed" class="flex items-center gap-3 text-xs font-semibold tracking-[0.08em] text-ink-faint uppercase">
+                <span class="h-px flex-1 bg-line" />
                 <span>ou</span>
-                <span class="h-px flex-1 bg-zinc-200 dark:bg-zinc-700" />
+                <span class="h-px flex-1 bg-line" />
               </div>
               <div v-if="!googleFailed" ref="googleSlot" class="flex min-h-11 w-full justify-center" />
-              <p v-else class="text-center text-sm text-zinc-500 dark:text-zinc-400">
+              <p v-else class="text-center text-sm text-ink-soft">
                 Não foi possível carregar o login com Google.
               </p>
             </template>

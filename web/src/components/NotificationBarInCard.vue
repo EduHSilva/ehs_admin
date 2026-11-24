@@ -16,7 +16,7 @@ const darkModeStore = useDarkModeStore()
   <div class="-mt-6 -mr-6 mb-6 -ml-6 flex animate-fade-in flex-col">
     <div
       :class="[colorsBgLight[color], { 'transition-colors': !darkModeStore.isInProgress }]"
-      class="flex flex-col rounded-t-2xl p-6"
+      class="flex flex-col rounded-t-lg p-6"
     >
       <slot />
     </div>

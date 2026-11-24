@@ -28,10 +28,10 @@ const isItemActive = computed(
 const isDropdownActive = ref(false)
 
 const componentClass = computed(() => [
-  props.isDropdownList ? 'py-3 px-6 text-sm' : 'py-3',
+  props.isDropdownList ? 'py-2.5 px-6 text-sm' : 'py-2.5',
   hasColor.value
     ? getButtonColor(props.item.color, false, true)
-    : `aside-menu-item dark:text-zinc-300 dark:hover:text-white`,
+    : 'aside-menu-item',
 ])
 
 const hasDropdown = computed(() => !!props.item.menu)
@@ -54,7 +54,7 @@ const menuClick = (event) => {
       :class="[
         componentClass,
         isItemActive && !hasColor
-          ? 'aside-menu-item-active border-l-2 border-indigo-400 bg-indigo-500/15 font-semibold text-white'
+          ? 'aside-menu-item-active font-semibold'
           : '',
       ]"
       @click="menuClick"
@@ -80,7 +80,7 @@ const menuClick = (event) => {
       :class="[
         componentClass,
         isItemActive && !hasColor
-          ? 'aside-menu-item-active border-l-2 border-indigo-400 bg-indigo-500/15 font-semibold text-white'
+          ? 'aside-menu-item-active font-semibold'
           : '',
       ]"
       @click="menuClick"
@@ -101,7 +101,7 @@ const menuClick = (event) => {
     <AsideMenuList
       v-if="hasDropdown"
       :menu="item.menu"
-      :class="['aside-menu-dropdown', isDropdownActive ? 'block dark:bg-zinc-800/50' : 'hidden']"
+      :class="['aside-menu-dropdown', isDropdownActive ? 'block' : 'hidden']"
       is-dropdown-list
     />
   </li>

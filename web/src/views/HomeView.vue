@@ -50,6 +50,11 @@ const statusLabels = {
   DELETED: 'Excluído',
 }
 
+const cssVar = (name) => {
+  if (typeof window === 'undefined') return undefined
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || undefined
+}
+
 const toTime = (value) => {
   const time = value ? new Date(value).getTime() : 0
   return Number.isNaN(time) ? 0 : time
@@ -117,8 +122,8 @@ const chartData = computed(() => {
       {
         label: 'Usuários',
         data: series.map((point) => point.users),
-        borderColor: '#209CEE',
-        backgroundColor: '#209CEE',
+        borderColor: cssVar('--chart-users'),
+        backgroundColor: cssVar('--chart-users'),
         borderWidth: 2,
         pointRadius: 2,
         tension: 0.3,
@@ -127,8 +132,8 @@ const chartData = computed(() => {
       {
         label: 'Empresas',
         data: series.map((point) => point.companies),
-        borderColor: '#00D1B2',
-        backgroundColor: '#00D1B2',
+        borderColor: cssVar('--chart-companies'),
+        backgroundColor: cssVar('--chart-companies'),
         borderWidth: 2,
         pointRadius: 2,
         tension: 0.3,
@@ -149,11 +154,11 @@ const recentCompanies = computed(() =>
 )
 
 const shortcuts = [
-  { label: 'Estudos', href: `${origin}/app/study/`, icon: mdiBookOpenPageVariantOutline, color: 'text-violet-500' },
-  { label: 'Orçamentos', href: `${origin}/app/budgets/`, icon: mdiBriefcaseOutline, color: 'text-indigo-500' },
-  { label: 'Finanças', href: `${origin}/app/finances/`, icon: mdiCashMultiple, color: 'text-emerald-500' },
-  { label: 'Fitness', href: `${origin}/app/fitness/`, icon: mdiDumbbell, color: 'text-orange-500' },
-  { label: 'Portfólio', href: `${origin}/app/portfolio/`, icon: mdiSitemap, color: 'text-pink-500' },
+  { label: 'Estudos', href: `${origin}/app/study/`, icon: mdiBookOpenPageVariantOutline },
+  { label: 'Orçamentos', href: `${origin}/app/budgets/`, icon: mdiBriefcaseOutline },
+  { label: 'Finanças', href: `${origin}/app/finances/`, icon: mdiCashMultiple },
+  { label: 'Fitness', href: `${origin}/app/fitness/`, icon: mdiDumbbell },
+  { label: 'Portfólio', href: `${origin}/app/portfolio/`, icon: mdiSitemap },
 ]
 </script>
 
@@ -170,31 +175,26 @@ const shortcuts = [
 
       <div class="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-5">
         <CardBoxWidget
-          color="text-indigo-500"
           :icon="mdiAccountMultiple"
           :number="totalUsers"
           label="Usuários"
         />
         <CardBoxWidget
-          color="text-emerald-500"
           :icon="mdiDomain"
           :number="totalCompanies"
           label="Empresas"
         />
         <CardBoxWidget
-          color="text-yellow-500"
           :icon="mdiAccountClockOutline"
           :number="pendingUsers"
           label="Aguardando confirmação"
         />
         <CardBoxWidget
-          color="text-red-500"
           :icon="mdiAccountCancelOutline"
           :number="blockedUsers"
           label="Bloqueados"
         />
         <CardBoxWidget
-          color="text-zinc-500"
           :icon="mdiAccountOffOutline"
           :number="usersWithoutCompany"
           label="Usuários sem empresa"
@@ -203,11 +203,11 @@ const shortcuts = [
 
       <CardBox class="mb-6">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h3 class="text-lg font-semibold">Cadastros no período</h3>
+          <h3 class="font-display text-base font-semibold tracking-[-0.02em]">Cadastros no período</h3>
           <div class="flex flex-wrap gap-2">
             <select
               v-model.number="range"
-              class="h-10 rounded-sm border border-zinc-700 bg-white px-3 text-sm dark:bg-zinc-800"
+              class="control px-3 text-sm"
               :disabled="statsLoading"
               @change="loadStats"
             >
@@ -217,7 +217,7 @@ const shortcuts = [
             </select>
             <select
               v-model="interval"
-              class="h-10 rounded-sm border border-zinc-700 bg-white px-3 text-sm dark:bg-zinc-800"
+              class="control px-3 text-sm"
               :disabled="statsLoading"
               @change="loadStats"
             >
@@ -230,37 +230,41 @@ const shortcuts = [
         <div v-if="stats?.series?.length" class="h-64">
           <LineChart :data="chartData" />
         </div>
-        <p v-else class="text-sm text-zinc-500 dark:text-zinc-400">
+        <p v-else class="text-sm text-ink-soft">
           {{ statsLoading ? 'Carregando dados do período...' : 'Nenhum dado no período selecionado.' }}
         </p>
-        <div class="mt-3 flex flex-wrap gap-4 text-sm text-zinc-600 dark:text-zinc-300">
+        <div class="mt-3 flex flex-wrap gap-4 text-sm text-ink-soft">
           <span class="inline-flex items-center gap-2">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#209CEE]" /> Usuários
+            <span class="h-2.5 w-2.5 rounded-full bg-chart-users" /> Usuários
           </span>
           <span class="inline-flex items-center gap-2">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#00D1B2]" /> Empresas
+            <span class="h-2.5 w-2.5 rounded-full bg-chart-companies" /> Empresas
           </span>
         </div>
       </CardBox>
 
       <div class="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <CardBox>
-          <h3 class="mb-4 text-lg font-semibold">Usuários por status</h3>
+          <h3 class="mb-4 font-display text-base font-semibold tracking-[-0.02em]">
+            Usuários por status
+          </h3>
           <ul v-if="statusSummary.length" class="space-y-3">
             <li
               v-for="item in statusSummary"
               :key="item.label"
               class="flex items-center justify-between text-sm"
             >
-              <span class="text-zinc-600 dark:text-zinc-300">{{ item.label }}</span>
-              <span class="font-semibold">{{ item.total }}</span>
+              <span class="text-ink-soft">{{ item.label }}</span>
+              <span class="font-semibold tabular-nums">{{ item.total }}</span>
             </li>
           </ul>
-          <p v-else class="text-sm text-zinc-500 dark:text-zinc-400">Nenhum usuário cadastrado.</p>
+          <p v-else class="text-sm text-ink-soft">Nenhum usuário cadastrado.</p>
         </CardBox>
 
         <CardBox>
-          <h3 class="mb-4 text-lg font-semibold">Empresas recentes</h3>
+          <h3 class="mb-4 font-display text-base font-semibold tracking-[-0.02em]">
+            Empresas recentes
+          </h3>
           <ul v-if="recentCompanies.length" class="space-y-3">
             <li
               v-for="company in recentCompanies"
@@ -269,16 +273,16 @@ const shortcuts = [
             >
               <NuxtLink
                 :to="`/clientes/empresas/${company.id}`"
-                class="text-zinc-700 hover:text-indigo-600 dark:text-zinc-200 dark:hover:text-indigo-400"
+                class="font-medium text-ink transition-colors hover:text-accent"
               >
                 {{ company.name || 'Sem nome' }}
               </NuxtLink>
-              <span class="text-zinc-500 dark:text-zinc-400">
+              <span class="text-ink-faint tabular-nums">
                 {{ formatDate(company.createdDate) }}
               </span>
             </li>
           </ul>
-          <p v-else class="text-sm text-zinc-500 dark:text-zinc-400">Nenhuma empresa cadastrada.</p>
+          <p v-else class="text-sm text-ink-soft">Nenhuma empresa cadastrada.</p>
         </CardBox>
       </div>
 
@@ -300,7 +304,7 @@ const shortcuts = [
               <td data-label="Usuário">
                 <NuxtLink
                   :to="`/clientes/usuarios/${user.id}`"
-                  class="text-zinc-700 hover:text-indigo-600 dark:text-zinc-200 dark:hover:text-indigo-400"
+                  class="font-medium text-ink transition-colors hover:text-accent"
                 >
                   {{ user.username || user.name }}
                 </NuxtLink>
@@ -311,7 +315,7 @@ const shortcuts = [
               <td data-label="Criado em">{{ formatDate(user.createdDate) }}</td>
             </tr>
             <tr v-if="!recentUsers.length">
-              <td colspan="5" class="py-8 text-center text-zinc-500">Nenhum usuário cadastrado.</td>
+              <td colspan="5" class="py-8 text-center text-ink-soft">Nenhum usuário cadastrado.</td>
             </tr>
           </tbody>
         </table>
@@ -325,9 +329,9 @@ const shortcuts = [
           :key="shortcut.label"
           :href="shortcut.href"
           target="_blank"
-          class="flex items-center gap-3 rounded-2xl border border-zinc-100 bg-white px-4 py-3 text-sm font-medium text-zinc-700 transition-colors hover:border-indigo-300 hover:text-indigo-600 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-indigo-500"
+          class="flex items-center gap-3 rounded-md border border-line bg-card px-4 py-3 text-sm font-medium text-ink shadow-(--shadow-card) transition-[border-color,color,box-shadow] hover:border-accent-border hover:text-accent"
         >
-          <BaseIcon :path="shortcut.icon" :size="24" :class="shortcut.color" />
+          <BaseIcon :path="shortcut.icon" :size="24" class="text-accent" />
           {{ shortcut.label }}
         </a>
       </div>

@@ -191,8 +191,8 @@ async function endSessions() {
       </CardBox>
 
       <CardBox class="mt-6" is-form @submit.prevent="submitPassword">
-        <h3 class="mb-2 text-lg font-semibold">Senha</h3>
-        <p class="mb-5 text-sm text-zinc-600 dark:text-zinc-300">
+        <h3 class="mb-2 font-display text-base font-semibold tracking-[-0.02em]">Senha</h3>
+        <p class="mb-5 text-sm text-ink-soft">
           A troca de senha encerra as sessões abertas nos outros dispositivos. Esta continua ativa.
         </p>
 
@@ -247,8 +247,8 @@ async function endSessions() {
       </CardBox>
 
       <CardBox class="mt-6">
-        <h3 class="mb-2 text-lg font-semibold">Sessões</h3>
-        <p class="mb-4 text-sm text-zinc-600 dark:text-zinc-300">
+        <h3 class="mb-2 font-display text-base font-semibold tracking-[-0.02em]">Sessões</h3>
+        <p class="mb-4 text-sm text-ink-soft">
           Encerra o acesso de todos os dispositivos que usam a sua conta, incluindo este.
         </p>
         <BaseButton

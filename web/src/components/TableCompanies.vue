@@ -92,9 +92,9 @@ const confirmDelete = async () => {
 </script>
 
 <template>
-  <div class="grid gap-3 border-b border-zinc-100 p-4 md:grid-cols-3 dark:border-zinc-800">
+  <div class="grid gap-3 border-b border-line bg-paper/40 p-4 md:grid-cols-3">
     <FormControl v-model="search" placeholder="Buscar por nome da empresa" />
-    <select v-model="sortOption" class="h-12 rounded-sm border border-zinc-700 bg-white px-3 dark:bg-zinc-800">
+    <select v-model="sortOption" class="control px-3">
       <option v-for="item in SORT_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
     </select>
     <BaseButton
@@ -117,10 +117,10 @@ const confirmDelete = async () => {
           <BaseButton color="danger" :icon="mdiDelete" small title="Excluir empresa" @click="askDelete(company)" />
         </td>
       </tr>
-      <tr v-if="!store.companies.length"><td colspan="4" class="py-8 text-center text-zinc-500">Nenhuma empresa encontrada.</td></tr>
+      <tr v-if="!store.companies.length"><td colspan="4" class="py-8 text-center text-ink-soft">Nenhuma empresa encontrada.</td></tr>
     </tbody>
   </table>
-  <div class="border-t border-zinc-100 p-3 lg:px-6 dark:border-zinc-800">
+  <div class="border-t border-line p-3 lg:px-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <BaseButtons>
         <BaseButton

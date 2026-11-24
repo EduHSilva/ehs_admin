@@ -14,7 +14,7 @@ useHead({
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
     { name: 'description', content: description },
-    { name: 'theme-color', content: '#4F46E5' },
+    { name: 'theme-color', content: '#1A2621' },
   ],
   link: [
     { rel: 'icon', type: 'image/svg+xml', href: `${appBase}favicon.svg` },

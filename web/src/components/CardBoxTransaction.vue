@@ -65,13 +65,13 @@ const icon = computed(() => {
         <IconRounded :icon="icon.icon" :color="icon.type" class="md:mr-6" />
         <div class="space-y-1 text-center md:mr-6 md:text-left">
           <h4 class="text-xl">${{ amount }}</h4>
-          <p class="text-zinc-500 dark:text-zinc-400">
+          <p class="text-ink-soft">
             <b>{{ date }}</b> via {{ business }}
           </p>
         </div>
       </BaseLevel>
       <div class="space-y-2 text-center md:text-right">
-        <p class="text-sm text-zinc-500">
+        <p class="text-sm text-ink-soft">
           {{ name }}
         </p>
         <div>

@@ -36,11 +36,12 @@ const computedValue = computed({
 
 const inputElClass = computed(() => {
   const base = [
-    'px-3 py-2 max-w-full focus:ring-3 focus:outline-hidden border-zinc-700 rounded-sm w-full',
-    'dark:placeholder-zinc-400',
-    computedType.value === 'textarea' ? 'h-24' : 'h-12',
-    props.borderless ? 'border-0' : 'border',
-    props.transparent ? 'bg-transparent' : 'bg-white dark:bg-zinc-800',
+    'px-3 text-sm max-w-full w-full rounded-sm text-ink transition-[border-color,box-shadow,background-color]',
+    'placeholder:text-ink-faint',
+    'focus:border-accent focus:ring-3 focus:ring-accent/20 focus:outline-hidden',
+    computedType.value === 'textarea' ? 'py-2.5' : 'h-10',
+    props.borderless ? 'border-0' : 'border border-line-strong',
+    props.transparent ? 'bg-transparent' : 'bg-card',
   ]
 
   if (props.icon) {
@@ -52,7 +53,7 @@ const inputElClass = computed(() => {
 
 const computedType = computed(() => (props.options ? 'select' : props.type))
 
-const controlIconH = computed(() => (props.type === 'textarea' ? 'h-full' : 'h-12'))
+const controlIconH = computed(() => (props.type === 'textarea' ? 'h-10' : 'h-10'))
 
 
 const selectEl = ref(null)

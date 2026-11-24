@@ -47,7 +47,22 @@
 
 - A tela de fila mostra mensagens pendentes, consumidores, enviados, erros e o último
   erro, com atualização automática a cada 10 s.
-- O endpoint é ADMIN-only e também bloqueado por role na rota do gateway.
+- Abaixo dos cards, o histórico lista os e-mails registrados (`GET /admin/emails`) com
+  data, destinatário, assunto e status, paginado e sempre do mais recente para o mais
+  antigo.
+- Os endpoints são ADMIN-only e também bloqueados por role na rota do gateway.
+
+## Privacidade e exclusão de dados (LGPD)
+
+- A política de privacidade (`infra/account/privacidade`, repo dos microservices, §6–7)
+  promete excluir a conta e o conteúdo associado mediante solicitação por e-mail.
+- Exclusão é por solicitação, não por botão: **o painel não tem (e não deve ter) ação de
+  exclusão**; a solicitação entra pelo e-mail de suporte (assunto "Exclusão de conta", a
+  partir do endereço cadastrado) e o operador executa `scripts/purge-user/purge.sh`
+  (dry-run, backup por banco, log de auditoria).
+- Só criar formulário no painel se o produto pedir — ele apenas registra/envia a
+  solicitação, nunca apaga nada.
+- Operação e decisões pendentes do procedimento: TODO dos microservices.
 
 ## Dashboard
 

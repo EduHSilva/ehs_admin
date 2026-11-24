@@ -32,8 +32,8 @@ const is = computed(() => {
 const componentClass = computed(() => {
   const base = [
     isDropdownActive.value
-      ? `navbar-item-label-active dark:text-zinc-400`
-      : `navbar-item-label dark:text-white dark:hover:text-zinc-400`,
+      ? 'navbar-item-label-active'
+      : 'navbar-item-label',
     props.item.menu ? 'lg:py-2 lg:px-3' : 'py-2 px-3',
   ]
 
@@ -99,18 +99,17 @@ const darkModeStore = useDarkModeStore()
     <div
       class="flex items-center"
       :class="{
-        'bg-zinc-100 p-3 lg:bg-transparent lg:p-0 dark:bg-zinc-800 lg:dark:bg-transparent':
-          item.menu,
+        'bg-paper-2 p-3 lg:bg-transparent lg:p-0': item.menu,
       }"
     >
-      <UserAvatarCurrentUser v-if="item.isCurrentUser" class="mr-3 inline-flex h-6 w-6" />
+      <UserAvatarCurrentUser v-if="item.isCurrentUser" class="mr-3 inline-flex h-7 w-7 ring-2 ring-accent/40" />
       <BaseIcon
         v-if="item.icon"
         :path="item.icon"
         :class="{ 'transition-colors': !darkModeStore.isInProgress }"
       />
       <span
-        class="min-w-0 px-2 break-words"
+        class="min-w-0 px-2 break-words font-medium"
         :class="{
           'lg:hidden': item.isDesktopNoLabel && item.icon,
           'transition-colors': !darkModeStore.isInProgress,
@@ -126,7 +125,7 @@ const darkModeStore = useDarkModeStore()
     </div>
     <div
       v-if="item.menu"
-      class="border-b border-zinc-100 text-sm lg:absolute lg:top-full lg:left-0 lg:z-20 lg:min-w-full lg:rounded-lg lg:border lg:bg-white lg:shadow-lg dark:border-zinc-700 lg:dark:bg-zinc-800"
+      class="border-b border-line text-sm lg:absolute lg:top-full lg:left-0 lg:z-20 lg:min-w-full lg:rounded-md lg:border lg:bg-card lg:shadow-(--shadow-pop)"
       :class="{ 'lg:hidden': !isDropdownActive }"
     >
       <NavBarMenuList :menu="item.menu" @menu-click="menuClickDropdown" />

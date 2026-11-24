@@ -4,34 +4,76 @@
   --scrollbar-basic: var(--scrollbar-thumb-basic) var(--scrollbar-track-basic);
 }
 
+/*
+  Estrutura é compartilhada entre basic/white: o shell, a sidebar escura e a
+  tipografia vêm dos mesmos tokens em _theme.css.
+*/
 @utility style-basic {
-  &:not(.dark) {
-    .aside {
-      @apply bg-zinc-900;
+  .aside {
+    background: linear-gradient(176deg, var(--color-rail-top), var(--color-rail) 62%);
+    color: var(--color-rail-ink);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .aside-scrollbar {
+    @apply scrollbar-styled-basic;
+  }
+
+  .aside-brand {
+    background: transparent;
+    color: var(--color-rail-ink);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .aside-menu-item {
+    color: var(--color-rail-muted);
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #fff;
     }
-    .aside-scrollbar {
-      @apply scrollbar-styled-basic;
+  }
+
+  .aside-menu-item-active {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-rail-accent) 20%, transparent),
+      color-mix(in srgb, var(--color-rail-accent) 7%, transparent)
+    );
+    box-shadow: inset 2px 0 0 var(--color-rail-accent);
+    color: #fff;
+  }
+
+  .aside-menu-dropdown {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+
+  /*
+    O Dropdown do menu também é renderizado no dark (dark:bg-zinc-800/50 no
+    componente). Como a sidebar é escura nos dois temas, o tom quente do
+    zinc-800 seria mais claro que o rail; aqui ele volta a ser translúcido.
+  */
+  .dark & .aside-menu-dropdown {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+
+  .navbar-item-label {
+    color: var(--color-ink-soft);
+
+    &:hover {
+      color: var(--color-accent);
     }
-    .aside-brand {
-      @apply bg-zinc-950 text-white;
-    }
-    .aside-menu-item {
-      @apply text-zinc-300 hover:bg-zinc-800 hover:text-white;
-    }
-    .aside-menu-item-active {
-      @apply border-l-2 border-indigo-400 bg-indigo-500/15 text-white;
-    }
-    .aside-menu-dropdown {
-      @apply bg-zinc-800/60;
-    }
-    .navbar-item-label {
-      @apply text-black hover:text-indigo-500;
-    }
-    .navbar-item-label-active {
-      @apply text-indigo-600;
-    }
-    .overlay {
-      @apply from-zinc-700 via-zinc-900 to-zinc-700;
-    }
+  }
+
+  .navbar-item-label-active {
+    color: var(--color-accent);
+  }
+
+  .overlay {
+    background: linear-gradient(
+      to top right,
+      color-mix(in srgb, var(--color-rail) 92%, transparent),
+      color-mix(in srgb, var(--color-rail-top) 88%, transparent)
+    );
   }
 }

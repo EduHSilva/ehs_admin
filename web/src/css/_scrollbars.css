@@ -1,25 +1,25 @@
 @utility dark-scrollbars-compat {
-  scrollbar-color: var(--color-zinc-600) var(--color-zinc-800);
+  scrollbar-color: var(--color-line-strong) var(--color-paper);
 }
 
 @utility dark-scrollbars {
   &::-webkit-scrollbar-track {
-    @apply bg-zinc-800;
+    @apply bg-paper;
   }
 
   &::-webkit-scrollbar-thumb {
-    @apply bg-zinc-600;
+    @apply bg-line-strong;
   }
 
   &::-webkit-scrollbar-thumb:hover {
-    @apply bg-zinc-500;
+    @apply bg-ink-faint;
   }
 }
 
 @layer base {
   html {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-zinc-400) var(--color-zinc-50);
+    scrollbar-color: var(--color-line-strong) var(--color-paper);
   }
 
   body::-webkit-scrollbar {
@@ -28,21 +28,21 @@
   }
 
   body::-webkit-scrollbar-track {
-    @apply bg-zinc-50;
+    @apply bg-paper;
   }
 
   body::-webkit-scrollbar-thumb {
-    @apply rounded-sm bg-zinc-400;
+    @apply rounded-sm bg-line-strong;
   }
 
   body::-webkit-scrollbar-thumb:hover {
-    @apply bg-zinc-500;
+    @apply bg-ink-faint;
   }
 }
 
 @theme {
-  --scrollbar-track-dark: var(--color-zinc-900);
-  --scrollbar-thumb-dark: var(--color-zinc-600);
+  --scrollbar-track-dark: var(--color-zinc-950);
+  --scrollbar-thumb-dark: var(--color-zinc-700);
   --scrollbar-dark: var(--scrollbar-thumb-dark) var(--scrollbar-track-dark);
 }
 

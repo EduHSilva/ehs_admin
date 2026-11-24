@@ -84,17 +84,17 @@ async function exportCsv() {
 </script>
 
 <template>
-  <div class="grid gap-3 border-b border-zinc-100 p-4 md:grid-cols-2 xl:grid-cols-5 dark:border-zinc-800">
+  <div class="grid gap-3 border-b border-line bg-paper/40 p-4 md:grid-cols-2 xl:grid-cols-5">
     <FormControl v-model="search" placeholder="Buscar por nome ou e-mail" />
-    <select v-model="role" class="h-12 rounded-sm border border-zinc-700 bg-white px-3 dark:bg-zinc-800">
+    <select v-model="role" class="control px-3">
       <option value="">Todas as permissões</option>
       <option v-for="item in ROLE_OPTIONS" :key="item" :value="item">{{ item }}</option>
     </select>
-    <select v-model="status" class="h-12 rounded-sm border border-zinc-700 bg-white px-3 dark:bg-zinc-800">
+    <select v-model="status" class="control px-3">
       <option value="">Todos os status</option>
       <option v-for="item in STATUS_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
     </select>
-    <select v-model="sortOption" class="h-12 rounded-sm border border-zinc-700 bg-white px-3 dark:bg-zinc-800">
+    <select v-model="sortOption" class="control px-3">
       <option v-for="item in SORT_OPTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
     </select>
     <BaseButton
@@ -117,10 +117,10 @@ async function exportCsv() {
         <td data-label="Permissões">{{ (user.roles || []).join(', ') || '—' }}</td>
         <td class="whitespace-nowrap before:hidden lg:w-1"><BaseButton :to="`/clientes/usuarios/${user.id}`" color="info" :icon="mdiEye" small /></td>
       </tr>
-      <tr v-if="!usersStore.users.length"><td colspan="7" class="py-8 text-center text-zinc-500">Nenhum usuário encontrado.</td></tr>
+      <tr v-if="!usersStore.users.length"><td colspan="7" class="py-8 text-center text-ink-soft">Nenhum usuário encontrado.</td></tr>
     </tbody>
   </table>
-  <div class="border-t border-zinc-100 p-3 lg:px-6 dark:border-zinc-800">
+  <div class="border-t border-line p-3 lg:px-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <BaseButtons>
         <BaseButton

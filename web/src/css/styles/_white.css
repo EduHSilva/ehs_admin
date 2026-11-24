@@ -1,37 +1,80 @@
 @theme {
-  --scrollbar-track-light: var(--color-zinc-100);
-  --scrollbar-thumb-light: var(--color-zinc-300);
+  --scrollbar-track-light: var(--color-paper-2);
+  --scrollbar-thumb-light: var(--color-line-strong);
   --scrollbar-light: var(--scrollbar-thumb-light) var(--scrollbar-track-light);
 }
 
+/*
+  Variante "white": mesma linguagem quente, porém com superfície clara.
+  A sidebar continua escura (gradiente) para manter a identidade do produto.
+*/
 @utility style-white {
-  &:not(.dark) {
-    .aside {
-      @apply bg-white;
+  .aside {
+    background: linear-gradient(176deg, var(--color-rail-top), var(--color-rail) 62%);
+    color: var(--color-rail-ink);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .aside-scrollbar {
+    @apply scrollbar-styled-light;
+  }
+
+  .aside-brand {
+    background: transparent;
+    color: var(--color-rail-ink);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .aside-menu-item {
+    color: var(--color-rail-muted);
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #fff;
     }
-    .aside-scrollbar {
-      @apply scrollbar-styled-light;
+  }
+
+  .aside-menu-item-active {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-rail-accent) 20%, transparent),
+      color-mix(in srgb, var(--color-rail-accent) 7%, transparent)
+    );
+    box-shadow: inset 2px 0 0 var(--color-rail-accent);
+    color: #fff;
+  }
+
+  .aside-menu-dropdown {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+
+  .dark & .aside-menu-dropdown {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+
+  .navbar-item-label {
+    color: var(--color-ink-soft);
+
+    &:hover {
+      color: var(--color-accent);
     }
-    .aside-menu-item {
-      @apply text-indigo-600 hover:text-black;
+  }
+
+  .navbar-item-label-hover {
+    &:hover {
+      color: var(--color-accent);
     }
-    .aside-menu-item-active {
-      @apply text-black;
-    }
-    .aside-menu-dropdown {
-      @apply bg-zinc-100/75;
-    }
-    .navbar-item-label {
-      @apply text-indigo-600;
-    }
-    .navbar-item-label-hover {
-      @apply hover:text-black;
-    }
-    .navbar-item-label-active {
-      @apply text-black;
-    }
-    .overlay {
-      @apply from-white via-zinc-100 to-white;
-    }
+  }
+
+  .navbar-item-label-active {
+    color: var(--color-accent);
+  }
+
+  .overlay {
+    background: linear-gradient(
+      to top right,
+      color-mix(in srgb, var(--color-rail) 92%, transparent),
+      color-mix(in srgb, var(--color-rail-top) 88%, transparent)
+    );
   }
 }

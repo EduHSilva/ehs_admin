@@ -1,8 +1,9 @@
+/* Lidos do tema (ver --chart-* em src/css/_theme.css); sem hex solto. */
 export const chartColors = {
   default: {
-    primary: '#00D1B2',
-    info: '#209CEE',
-    danger: '#FF3860',
+    primary: 'var(--chart-companies)',
+    info: 'var(--chart-users)',
+    danger: 'var(--color-bad)',
   },
 } as const
 
@@ -26,7 +27,7 @@ const datasetObject = (color: ChartColor, points: number) => {
     borderDash: [],
     borderDashOffset: 0.0,
     pointBackgroundColor: chartColors.default[color],
-    pointBorderColor: 'rgba(255,255,255,0)',
+    pointBorderColor: 'transparent',
     pointHoverBackgroundColor: chartColors.default[color],
     pointBorderWidth: 20,
     pointHoverRadius: 4,

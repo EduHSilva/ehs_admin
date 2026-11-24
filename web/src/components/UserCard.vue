@@ -42,10 +42,10 @@ function formatDate(value) {
     <BaseLevel type="justify-around lg:justify-center">
       <UserAvatar :username="user.username" class="w-24 shrink-0 lg:mx-12" />
       <div class="space-y-3 text-center md:text-left lg:mx-12">
-        <h1 class="text-2xl">
-          <b>{{ user.username }}</b>
+        <h1 class="font-display text-2xl font-semibold tracking-[-0.02em]">
+          {{ user.username }}
         </h1>
-        <p class="text-zinc-500 dark:text-zinc-400">{{ user.email }}</p>
+        <p class="text-sm text-ink-soft">{{ user.email }}</p>
         <div class="flex flex-wrap justify-center gap-2 md:justify-start">
           <PillTag :label="status.label" :color="status.color" :icon="status.icon" />
           <PillTag v-for="role in roles" :key="role" :label="role" color="info" outline />

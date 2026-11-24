@@ -8,9 +8,9 @@ const props = defineProps({
   <hr
     :class="
       props.navBar
-        ? 'hidden lg:my-0.5 lg:block dark:border-zinc-700'
-        : '-mx-6 my-6 dark:border-zinc-800'
+        ? 'hidden lg:my-0.5 lg:block lg:border-line'
+        : '-mx-6 my-6 border-line'
     "
-    class="border-t border-zinc-100"
+    class="border-t"
   />
 </template>

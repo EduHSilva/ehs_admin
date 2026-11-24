@@ -1,21 +1,21 @@
 @layer base {
   progress {
-    @apply h-3 overflow-hidden rounded-full;
+    @apply h-3 overflow-hidden rounded-full bg-accent-soft;
   }
 
   progress::-webkit-progress-bar {
-    @apply bg-indigo-200;
+    @apply bg-accent-soft;
   }
 
   progress::-webkit-progress-value {
-    @apply bg-indigo-500;
+    @apply bg-accent;
   }
 
   progress::-moz-progress-bar {
-    @apply bg-indigo-500;
+    @apply bg-accent;
   }
 
   progress::-ms-fill {
-    @apply border-0 bg-indigo-500;
+    @apply border-0 bg-accent;
   }
 }

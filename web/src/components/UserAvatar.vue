@@ -30,7 +30,7 @@ const username = computed(() => props.username)
     <img
       :src="avatar"
       :alt="username"
-      class="block h-auto w-full max-w-full rounded-full bg-zinc-100 dark:bg-zinc-800"
+      class="block h-auto w-full max-w-full rounded-full border border-line bg-paper-2"
     />
     <slot />
   </div>

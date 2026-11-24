@@ -24,7 +24,7 @@ const isMenuNavBarActive = ref(false)
 
 <template>
   <nav
-    class="fixed inset-x-0 top-0 z-30 h-14 w-full bg-zinc-50 transition-(--transition-position) lg:w-auto dark:bg-zinc-800"
+    class="fixed inset-x-0 top-0 z-30 h-14 w-full border-b border-line bg-paper/90 backdrop-blur-sm transition-(--transition-position) lg:w-auto"
   >
     <div class="flex min-w-0 lg:items-stretch" :class="containerMaxW">
       <div class="flex h-14 min-w-0 flex-1 items-stretch">
@@ -36,7 +36,7 @@ const isMenuNavBarActive = ref(false)
         </NavBarItemPlain>
       </div>
       <div
-        class="absolute top-14 inset-x-0 max-h-[calc(100dvh-(--spacing(14)))] max-w-full overflow-x-hidden overflow-y-auto bg-zinc-50 shadow-lg lg:static lg:flex lg:w-auto lg:overflow-visible lg:shadow-none dark:bg-zinc-800"
+        class="absolute top-14 inset-x-0 max-h-[calc(100dvh-(--spacing(14)))] max-w-full overflow-x-hidden overflow-y-auto border-b border-line bg-paper shadow-(--shadow-pop) lg:static lg:flex lg:w-auto lg:overflow-visible lg:border-0 lg:shadow-none"
         :class="[isMenuNavBarActive ? 'block' : 'hidden']"
       >
         <NavBarMenuList :menu="menu" @menu-click="menuClick" />

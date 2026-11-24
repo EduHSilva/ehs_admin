@@ -17,10 +17,21 @@ const props = defineProps({
   outline: Boolean,
 })
 
-const componentClass = computed(() => [
-  props.small ? 'py-1 px-3' : 'py-1.5 px-4',
-  props.outline ? colorsOutline[props.color] : colorsBgLight[props.color],
-])
+/*
+  Neutro por padrão: só exceção (success/danger/warning) e a categoria
+  (info = accent) recebem cor; qualquer outro tom cai no neutro.
+*/
+const TINTED = ['success', 'danger', 'warning', 'info']
+
+const componentClass = computed(() => {
+  const small = props.small ? 'py-0.5 px-2.5' : 'py-1 px-3'
+
+  if (!TINTED.includes(props.color)) {
+    return [small, 'border-line bg-paper-2 text-ink-soft']
+  }
+
+  return [small, props.outline ? colorsOutline[props.color] : colorsBgLight[props.color]]
+})
 </script>
 
 <template>

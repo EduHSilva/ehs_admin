@@ -18,14 +18,17 @@ const buttonClick = (event) => {
 </script>
 
 <template>
-  <header class="flex items-stretch border-b border-zinc-100 dark:border-zinc-800">
-    <div class="flex grow items-center py-3 font-bold" :class="[icon ? 'px-4' : 'px-6']">
-      <BaseIcon v-if="icon" :path="icon" class="mr-3" />
+  <header class="flex items-stretch border-b border-line">
+    <div
+      class="flex grow items-center py-3 font-display text-base font-semibold tracking-[-0.01em]"
+      :class="[icon ? 'px-4' : 'px-6']"
+    >
+      <BaseIcon v-if="icon" :path="icon" class="mr-3 text-accent" />
       {{ title }}
     </div>
     <button
       v-if="buttonIcon"
-      class="flex items-center justify-center p-2 ring-indigo-700 focus:ring-3"
+      class="flex items-center justify-center p-2 text-ink-soft focus:ring-3 focus:ring-accent/25"
       @click="buttonClick"
     >
       <BaseIcon :path="buttonIcon" />

@@ -9,7 +9,7 @@ defineProps({
 
 <template>
   <div class="mb-3 flex items-center justify-between">
-    <h1 class="text-2xl">
+    <h1 class="font-display text-xl font-semibold tracking-[-0.02em]">
       {{ title }}
     </h1>
     <slot />

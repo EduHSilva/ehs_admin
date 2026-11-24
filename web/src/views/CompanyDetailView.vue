@@ -87,14 +87,14 @@ async function submit() {
         </FormField>
         <FormField label="Data de criação">
           <div
-            class="flex h-12 items-center rounded-sm border border-zinc-700 bg-zinc-100 px-3 dark:bg-zinc-900"
+            class="flex h-10 items-center rounded-sm border border-line bg-paper-2 px-3 text-ink-soft"
           >
             {{ formatDate(company.createdDate) }}
           </div>
         </FormField>
         <FormField label="Quantidade de usuários">
           <div
-            class="flex h-12 items-center rounded-sm border border-zinc-700 bg-zinc-100 px-3 dark:bg-zinc-900"
+            class="flex h-10 items-center rounded-sm border border-line bg-paper-2 px-3 text-ink-soft"
           >
             {{ usersCount }}
           </div>
