@@ -68,6 +68,20 @@ async function loadGoogleIdentity() {
   })
 }
 
+const UNLINKED_GOOGLE_MESSAGE =
+  'Conta Google não vinculada. Entre com e-mail e senha e vincule o Google no seu perfil.'
+
+function googleErrorMessage(error) {
+  const status = error?.response?.status
+  const backendMessage = error?.response?.data?.message
+
+  if (backendMessage) return backendMessage
+  if (status === 401) return UNLINKED_GOOGLE_MESSAGE
+  if (status === 400) return 'Não foi possível validar a conta Google. Tente novamente.'
+
+  return 'Não foi possível entrar com o Google. Tente novamente.'
+}
+
 async function signInGoogle(idToken) {
   errorMessage.value = ''
   isSubmitting.value = true
@@ -76,7 +90,7 @@ async function signInGoogle(idToken) {
     await signInWithGoogle(idToken)
     await router.replace('/dashboard')
   } catch (error) {
-    errorMessage.value = error.response?.data?.message || 'Não foi possível entrar com o Google. Tente novamente.'
+    errorMessage.value = googleErrorMessage(error)
   } finally {
     isSubmitting.value = false
   }
@@ -118,7 +132,7 @@ const submit = async () => {
     await signIn(form)
     await router.replace('/dashboard')
   } catch (error) {
-    errorMessage.value = error.response?.data?.message || 'Não foi possível entrar. Tente novamente.'
+    errorMessage.value = error?.response?.data?.message || 'Não foi possível entrar. Tente novamente.'
   } finally {
     isSubmitting.value = false
   }

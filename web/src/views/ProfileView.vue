@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive, ref, watch } from 'vue'
-import { mdiAccount, mdiLock, mdiLogoutVariant, mdiMail } from '@mdi/js'
+import { mdiAccount, mdiGoogle, mdiLinkOff, mdiLock, mdiLogoutVariant, mdiMail } from '@mdi/js'
 import SectionMain from '../components/SectionMain.vue'
 import CardBox from '../components/CardBox.vue'
 import FormField from '../components/FormField.vue'
@@ -8,23 +8,39 @@ import FormControl from '../components/FormControl.vue'
 import NotificationBar from '../components/NotificationBar.vue'
 import BaseButton from '../components/BaseButton.vue'
 import BaseButtons from '../components/BaseButtons.vue'
+import PillTag from '../components/PillTag.vue'
 import UserCard from '../components/UserCard.vue'
 import LayoutAuthenticated from '../layouts/LayoutAuthenticated.vue'
 import SectionTitleLineWithButton from '../components/SectionTitleLineWithButton.vue'
 import { clientsStore } from '../stores/clientsStore'
-import { changePassword, getUser, logoutAllSessions, updateStoredUser } from '../services/auth'
+import {
+  changePassword,
+  getUser,
+  linkGoogle,
+  logoutAllSessions,
+  refreshSessionUser,
+  unlinkGoogle,
+  updateStoredUser,
+} from '../services/auth'
+import { getGoogleCredentialEmail, promptGoogleCredential } from '../services/googleIdentity'
+import { formatCpf } from '../utils/cpf'
 
 const router = useRouter()
-const session = getUser()
+const config = useRuntimeConfig()
+const sessionUser = ref(getUser())
 const store = clientsStore()
 
-if (session?.id) {
-  await store.fetchUser(session.id)
+if (sessionUser.value?.id) {
+  await store.fetchUser(sessionUser.value.id)
 }
 
 const user = computed(
-  () => store.users.find((item) => String(item.id) === String(session?.id)) ?? session,
+  () =>
+    store.users.find((item) => String(item.id) === String(sessionUser.value?.id)) ??
+    sessionUser.value,
 )
+
+const cpfDisplay = computed(() => formatCpf(user.value?.cpf || sessionUser.value?.cpf))
 
 const form = reactive({ username: '', email: '' })
 const saving = ref(false)
@@ -45,7 +61,7 @@ async function submit() {
   validationError.value = ''
   successMessage.value = ''
 
-  if (!session?.id) {
+  if (!sessionUser.value?.id) {
     validationError.value = 'Sessão inválida. Faça login novamente.'
     return
   }
@@ -59,11 +75,12 @@ async function submit() {
   }
 
   saving.value = true
-  const saved = await store.saveUser(session.id, { username, email })
+  const saved = await store.saveUser(sessionUser.value.id, { username, email })
   saving.value = false
 
   if (saved) {
     updateStoredUser({ username, email })
+    sessionUser.value = { ...sessionUser.value, username, email }
     successMessage.value = 'Dados atualizados com sucesso.'
   }
 }
@@ -102,16 +119,129 @@ async function submitPassword() {
   changingPassword.value = true
 
   try {
-    await changePassword({ currentPassword, newPassword })
+    const updated = await changePassword({ currentPassword, newPassword })
     passwordForm.currentPassword = ''
     passwordForm.newPassword = ''
     passwordForm.confirmPassword = ''
+    if (updated) {
+      const profile = { ...updated }
+      delete profile.token
+      sessionUser.value = { ...sessionUser.value, ...profile }
+    }
     passwordSuccess.value = 'Senha alterada com sucesso. As demais sessões foram encerradas.'
   } catch (error) {
     passwordError.value =
       error?.response?.data?.message || error?.message || 'Não foi possível alterar a senha.'
   } finally {
     changingPassword.value = false
+  }
+}
+
+const googleConfigured = computed(() => Boolean(config.public.googleClientId))
+const googleLinked = computed(() => Boolean(sessionUser.value?.googleLinked))
+const googleEmail = computed(() => sessionUser.value?.googleEmail || null)
+const googleBusy = ref(false)
+const googleError = ref('')
+const googleSuccess = ref('')
+
+function applySessionUser(next) {
+  if (!next) return
+
+  const profile = { ...next }
+  delete profile.token
+
+  sessionUser.value = { ...sessionUser.value, ...profile }
+  updateStoredUser(profile)
+}
+
+function applyGoogleFallback(partial) {
+  sessionUser.value = { ...sessionUser.value, ...partial }
+  updateStoredUser(partial)
+}
+
+function onGooglePromptError(error) {
+  console.error(error)
+  googleError.value = 'Não foi possível abrir o seletor de contas do Google. Tente novamente.'
+}
+
+function linkGoogleAccount() {
+  googleError.value = ''
+  googleSuccess.value = ''
+
+  const clientId = config.public.googleClientId
+
+  if (!clientId) {
+    googleError.value = 'Login com Google não configurado neste ambiente.'
+    return
+  }
+
+  if (googleBusy.value) return
+
+  void promptGoogleCredential(
+    clientId,
+    async (token) => {
+      googleBusy.value = true
+      googleError.value = ''
+      googleSuccess.value = ''
+
+      try {
+        const message = await linkGoogle(token)
+
+        try {
+          applySessionUser(await refreshSessionUser())
+        } catch {
+          applyGoogleFallback({
+            googleLinked: true,
+            googleEmail: getGoogleCredentialEmail(token),
+          })
+        }
+
+        googleSuccess.value = message || 'Conta Google vinculada com sucesso.'
+      } catch (error) {
+        googleError.value =
+          error?.response?.data?.message ||
+          error?.message ||
+          'Não foi possível vincular a conta Google.'
+      } finally {
+        googleBusy.value = false
+      }
+    },
+    onGooglePromptError,
+  )
+}
+
+async function unlinkGoogleAccount() {
+  googleError.value = ''
+  googleSuccess.value = ''
+
+  if (
+    !window.confirm(
+      'Desvincular a conta Google? O acesso pelo Google deixará de funcionar neste painel.',
+    )
+  ) {
+    return
+  }
+
+  googleBusy.value = true
+
+  try {
+    const message = await unlinkGoogle()
+
+    try {
+      applySessionUser(await refreshSessionUser())
+    } catch {
+      applyGoogleFallback({ googleLinked: false, googleEmail: null })
+    }
+
+    googleSuccess.value = message || 'Conta Google desvinculada com sucesso.'
+  } catch (error) {
+    googleError.value =
+      error?.response?.data?.message ||
+      (error?.response?.status === 409
+        ? 'Defina uma senha antes de desvincular o Google: a conta ficaria sem método de acesso.'
+        : 'Não foi possível desvincular a conta Google.')
+  } finally {
+    googleBusy.value = false
   }
 }
 
@@ -142,7 +272,7 @@ async function endSessions() {
     <SectionMain>
       <SectionTitleLineWithButton :icon="mdiAccount" title="Perfil" main />
 
-      <UserCard v-if="user" :user="user" :last-login="session?.lastLogin" class="mb-6" />
+      <UserCard v-if="user" :user="user" :last-login="sessionUser?.lastLogin" class="mb-6" />
       <CardBox v-else class="mb-6"><p>Não foi possível carregar seus dados.</p></CardBox>
 
       <CardBox is-form @submit.prevent="submit">
@@ -176,6 +306,13 @@ async function endSessions() {
             maxlength="150"
             autocomplete="email"
           />
+        </FormField>
+        <FormField v-if="cpfDisplay" label="CPF" help="Somente leitura.">
+          <div
+            class="flex h-10 items-center rounded-sm border border-line bg-paper-2 px-3 text-ink-soft"
+          >
+            {{ cpfDisplay }}
+          </div>
         </FormField>
 
         <template #footer>
@@ -244,6 +381,63 @@ async function endSessions() {
             />
           </BaseButtons>
         </template>
+      </CardBox>
+
+      <CardBox class="mt-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div class="mb-2 flex flex-wrap items-center gap-2">
+              <h3 class="font-display text-base font-semibold tracking-[-0.02em]">Conta Google</h3>
+              <PillTag
+                :label="googleLinked ? 'Vinculada' : 'Não vinculada'"
+                :color="googleLinked ? 'success' : 'info'"
+              />
+            </div>
+            <p class="text-sm text-ink-soft">
+              O login com Google só funciona depois de vincular a conta aqui. A senha local continua
+              valendo.
+            </p>
+            <p v-if="googleLinked" class="mt-3 text-sm text-ink">
+              Google vinculado: <b>{{ googleEmail || 'e-mail não informado' }}</b>
+            </p>
+            <p v-else class="mt-3 text-sm text-ink-soft">
+              Nenhuma conta Google vinculada. Entre com e-mail e senha e vincule para habilitar o
+              acesso pelo Google.
+            </p>
+          </div>
+          <BaseButtons no-wrap>
+            <BaseButton
+              v-if="!googleLinked"
+              color="info"
+              :icon="mdiGoogle"
+              label="Vincular Google"
+              :disabled="googleBusy || !googleConfigured"
+              @click="linkGoogleAccount"
+            />
+            <BaseButton
+              v-else
+              color="danger"
+              outline
+              :icon="mdiLinkOff"
+              label="Desvincular"
+              :disabled="googleBusy"
+              @click="unlinkGoogleAccount"
+            />
+          </BaseButtons>
+        </div>
+
+        <p v-if="!googleConfigured" class="mt-4 text-xs text-ink-soft">
+          Login com Google não configurado neste ambiente (NUXT_PUBLIC_GOOGLE_CLIENT_ID ausente).
+        </p>
+
+        <div v-if="googleError || googleSuccess" class="mt-5">
+          <NotificationBar v-if="googleError" color="danger">
+            {{ googleError }}
+          </NotificationBar>
+          <NotificationBar v-if="googleSuccess" color="success">
+            {{ googleSuccess }}
+          </NotificationBar>
+        </div>
       </CardBox>
 
       <CardBox class="mt-6">
