@@ -11,6 +11,7 @@ import NotificationBar from '../components/NotificationBar.vue'
 import BaseButton from '../components/BaseButton.vue'
 import BaseButtons from '../components/BaseButtons.vue'
 import { clientsStore } from '../stores/clientsStore'
+import { formatCpf } from '../utils/cpf'
 
 const ROLE_OPTIONS = [
   'ADMIN',
@@ -153,6 +154,16 @@ async function resendEmail() {
         </FormField>
         <FormField label="E-mail">
           <FormControl v-model="form.email" type="email" maxlength="150" />
+        </FormField>
+        <FormField
+          label="CPF"
+          help="Somente leitura. Contas legadas podem não ter CPF cadastrado."
+        >
+          <div
+            class="flex h-10 items-center rounded-sm border border-line bg-paper-2 px-3 text-ink-soft"
+          >
+            {{ user.cpf ? formatCpf(user.cpf) : 'Não informado' }}
+          </div>
         </FormField>
         <FormField
           label="Status"

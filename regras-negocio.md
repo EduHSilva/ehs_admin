@@ -15,11 +15,22 @@
 - O middleware do front checa apenas autenticação — a autorização é aplicada no backend
   (`@OnlyAdmin`). Nunca confiar no front para barrar ações.
 - 401 limpa a sessão e volta ao login; 403 mostra "sem permissão" e mantém a sessão.
+  Exceção: o 401 do `POST /auth/login` (senha incorreta ou conta Google não vinculada) é
+  credencial inválida — a mensagem do backend fica visível no formulário e a sessão não
+  é tratada como expirada.
+- O painel não tem cadastro público de usuário. A conta `ADMIN` é seedada com CPF (em
+  produção, preenchido manualmente).
+- Login com Google só funciona para conta que já tem o Google vinculado (pelo `sub` do
+  Google); não cria conta e não valida pelo e-mail. Sem vínculo, o backend responde 401
+  `Conta Google não vinculada. Entre com e-mail e senha e vincule o Google no seu perfil.`
+  e o login exibe essa orientação; token Google inválido → 400.
 
 ## Usuários
 
 - O admin pode: listar/buscar/filtrar/ordenar/paginar, exportar CSV, abrir o detalhe,
   editar `username`, `email` e roles, liberar uso, bloquear e reenviar confirmação.
+- O detalhe do usuário exibe o CPF retornado por `GET /users/{id}` (somente leitura);
+  contas legadas podem não ter CPF (`cpf` nulo). A lista/tabela não exibe CPF.
 - Editar roles é substituição completa (`PUT /users/{id}`); para adicionar sem remover
   existe `POST /users/{id}/roles`. Role `ADMIN` não pode ser concedida nem removida.
   Toda mudança de role invalida as sessões do usuário.
@@ -42,6 +53,18 @@
 
 - "Encerrar todas as sessões" (`POST /auth/logout-all`) vale para o próprio usuário
   logado e incrementa o `tokenVersion`.
+
+## Perfil
+
+- Mostra nome/e-mail editáveis, CPF do próprio usuário (somente leitura, quando
+  disponível), troca de senha, Conta Google e sessões.
+- Seção **Conta Google**: mostra "vinculada" com o `googleEmail` ou "não vinculada";
+  permite **Vincular Google** (Google Identity → `POST /users/auth/google/link`) e
+  **Desvincular** com confirmação (`DELETE /users/auth/google/unlink`). Erros e sucessos
+  do backend são exibidos (inclusive 409 de conta sem senha local ao desvincular:
+  "Defina uma senha antes de desvincular o Google..."); o estado é atualizado via
+  `GET /users/auth/me`. O botão de vincular fica desabilitado se o client ID do Google
+  não estiver configurado no build.
 
 ## E-mails
 

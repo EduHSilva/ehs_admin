@@ -7,6 +7,7 @@ type RecordItem = {
   id?: string | number
   name?: string
   companyName?: string
+  cpf?: string | null
   [key: string]: unknown
 }
 
