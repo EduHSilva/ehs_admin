@@ -75,6 +75,49 @@
   antigo.
 - Os endpoints são ADMIN-only e também bloqueados por role na rota do gateway.
 
+## Pagamentos e assinaturas
+
+- A aba **Pagamentos e assinaturas** (`/pagamentos`) consome os endpoints ADMIN do
+  `payments` via gateway (`/payments/admin/subscriptions*`); o token ADMIN do painel
+  acessa o gateway, que bloqueia `/payments/admin/**` para não-ADMIN, e o serviço
+  revalida a role. Não há dado de cartão no painel.
+- Lista paginada de assinaturas (padrão 20 por página; opções 20/50/100), ordenada por
+  criação desc, com filtros por usuário (`userId` UUID), status efetivo
+  (`PENDING`/`TRIALING`/`ACTIVE`/`GRACE`/`CANCELED`), plano (`FINANCES`/`BUDGETS`/`ALL`)
+  e ciclo (`MONTHLY`/`QUARTERLY`/`YEARLY`) enviados como query params; mudar filtro
+  volta à página 0. O detalhe do usuário tem atalho que abre `/pagamentos?userId=<id>`
+  já filtrado. A lista é re-buscada após cancelar/ressincronizar para respeitar filtros
+  e paginação.
+- Colunas mostram usuário (username/e-mail ou `userId`, com link para o detalhe),
+  plano, ciclo, status (destaque para `GRACE` e cancelamento agendado), período atual,
+  carência (`graceUntil`), trial (`trialEnd`) e datas de criação/atualização. Os itens
+  ADMIN não trazem preço; nenhum valor fixo é exibido na tabela.
+- Ações ficam no modal de detalhes/gerenciamento da assinatura, todas com confirmação
+  antes de executar:
+  - **Cancelar** (`POST .../cancel`): escolha explícita entre **ao fim do período**
+    (`atPeriodEnd: true` — mantém o acesso até `currentPeriodEnd`; em `PENDING` sem
+    vínculo, cancela o checkout localmente) e **imediatamente** (`atPeriodEnd: false` —
+    cancela no Stripe e localmente, sem reembolso automático). O botão fica desabilitado
+    quando o status efetivo já é `CANCELED` e, fora `PENDING`, quando não há
+    `stripeSubscriptionId` (tooltip explica o 409 "Assinatura sem vínculo com o Stripe");
+    em `PENDING` sem vínculo o cancelamento local continua disponível.
+  - **Reembolsar última cobrança** (`POST .../refund`, sem corpo): confirmação
+    irreversível; ao concluir, exibe o resumo (`amountCents` formatado em pt-BR na moeda
+    retornada, `currency`, `status`, `refundId`, além de `chargeId`/`paymentIntentId`).
+    O status local não muda com o reembolso: o modal **não** dispara resync automático;
+    oferece o botão **Ressincronizar com Stripe** para atualizar a assinatura.
+  - **Ressincronizar com Stripe** (`POST .../resync`, sem corpo): confirmação, re-busca
+    o estado canônico no Stripe e atualiza a linha/lista com a resposta; também é
+    oferecido no resumo do reembolso.
+  - Reembolso e resync ficam desabilitados com tooltip quando não há
+    `stripeSubscriptionId` (o backend responderia 409). Independentemente disso, todos
+    os erros retornados pelo backend são exibidos pelo campo `message` (prioridade),
+    com fallback amigável; 404/409/502/503 (inclusive ausência de chaves Stripe → 503)
+    aparecem no modal sem quebrar a tela. Sucesso atualiza a linha/lista e mostra
+    feedback no modal.
+- Rótulos pt-BR: planos Finanças/Orçamentos/Tudo; ciclos Mensal/Trimestral/Anual;
+  status Pendente/Em teste/Ativa/Em carência/Cancelada.
+
 ## Privacidade e exclusão de dados (LGPD)
 
 - A política de privacidade (`infra/account/privacidade`, repo dos microservices, §6–7)

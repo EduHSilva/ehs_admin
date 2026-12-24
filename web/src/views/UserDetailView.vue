@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive, ref, watch } from 'vue'
-import { mdiAccount } from '@mdi/js'
+import { mdiAccount, mdiCreditCardOutline } from '@mdi/js'
 import SectionMain from '../components/SectionMain.vue'
 import SectionTitleLineWithButton from '../components/SectionTitleLineWithButton.vue'
 import LayoutAuthenticated from '../layouts/LayoutAuthenticated.vue'
@@ -36,6 +36,10 @@ if (!store.users.some((item) => String(item.id) === String(props.id))) {
 }
 
 const user = computed(() => store.users.find((item) => String(item.id) === String(props.id)))
+const subscriptionsLink = computed(() => ({
+  path: '/pagamentos',
+  query: { userId: String(props.id) },
+}))
 const form = reactive({ username: '', email: '', roles: '' })
 const saving = ref(false)
 const actionLoading = ref('')
@@ -137,6 +141,12 @@ async function resendEmail() {
       main
     >
       <BaseButton to="/clientes" label="Voltar" color="whiteDark" />
+      <BaseButton
+        :to="subscriptionsLink"
+        label="Ver assinaturas"
+        color="info"
+        :icon="mdiCreditCardOutline"
+      />
     </SectionTitleLineWithButton>
     <CardBox v-if="user" is-form @submit.prevent="submit">
       <NotificationBar v-if="store.error" color="danger" class="mb-5">

@@ -7,6 +7,8 @@ const appBaseURL = process.env.NUXT_APP_BASE_URL || '/app/admin/'
 const usersApiUrl = process.env.NUXT_PUBLIC_USERS_API_URL || 'http://localhost/users'
 const notificationsApiUrl =
   process.env.NUXT_PUBLIC_NOTIFICATIONS_API_URL || 'http://localhost/notifications'
+const paymentsApiUrl =
+  process.env.NUXT_PUBLIC_PAYMENTS_API_URL || 'http://localhost/payments'
 
 // Em dev o nginx dos microservices publica os sites e o Spring Admin na porta 80.
 // Sem isso, links como /app/study/ caem no fallback do Nuxt e viram /app/admin/app/study/.
@@ -36,6 +38,11 @@ export default defineNuxtConfig({
   imports: { dirs: ['src/stores', 'src/services'] },
   alias: { '@': './src' },
   runtimeConfig: {
-    public: { usersApiUrl, notificationsApiUrl, googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID },
+    public: {
+      usersApiUrl,
+      notificationsApiUrl,
+      paymentsApiUrl,
+      googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID,
+    },
   },
 })

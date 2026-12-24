@@ -26,6 +26,7 @@ docker compose up -d --build
 
 - O compose local usa a rede externa `ehs_microservices_default` e publica a porta 3000 para depuraÃ§Ã£o.
 - A API Ã© consumida na mesma origem (`NUXT_PUBLIC_USERS_API_URL=/users`), pelo gateway dos microservices.
+- O gateway do `payments` segue o mesmo padrão (`NUXT_PUBLIC_PAYMENTS_API_URL=/payments` no Docker/CI; em dev, `http://localhost/payments`). A aba **Pagamentos e assinaturas** (`/pagamentos`) lista as assinaturas via endpoints ADMIN do `payments` e oferece ações de suporte: cancelar (ao fim do período ou imediatamente), reembolsar a última cobrança e ressincronizar com o Stripe. Sem chaves Stripe configuradas no backend, as ações respondem 503 e o erro do backend é exibido ao operador.
 - Login Google: o `NUXT_PUBLIC_GOOGLE_CLIENT_ID` Ã© compilado no bundle estÃ¡tico, entÃ£o precisa existir no build (local: `ADMIN_GOOGLE_CLIENT_ID=... docker compose build`; CI: var de repositÃ³rio `ADMIN_GOOGLE_CLIENT_ID`). Vazio = botÃ£o oculto. O login com Google só funciona para conta que já tem o Google vinculado; sem vínculo o backend responde 401 e o painel orienta a entrar com e-mail e senha e vincular no Perfil (**Conta Google**).
 - A imagem publicada pelo GitHub Actions Ã© `ghcr.io/eduhsilva/admin-ui` (tags `latest` e `<sha>`), gerada por `.github/workflows/build.yml`.
 - Em produÃ§Ã£o, use `docker-compose.prod.yml`. Ele nÃ£o publica portas no host e usa por padrÃ£o a rede `microservices_backend`:

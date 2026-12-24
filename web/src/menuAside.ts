@@ -1,5 +1,6 @@
 import {
   mdiAccountCircle,
+  mdiCreditCardOutline,
   mdiEmailOutline,
   mdiMonitor,
   mdiGithub,
@@ -21,6 +22,11 @@ export const menuAsideMain = [
     to: '/clientes',
     label: 'Clientes',
     icon: mdiAccountGroupOutline,
+  },
+  {
+    to: '/pagamentos',
+    label: 'Pagamentos e assinaturas',
+    icon: mdiCreditCardOutline,
   },
   {
     to: '/emails',
