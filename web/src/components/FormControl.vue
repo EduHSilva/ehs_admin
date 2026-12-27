@@ -20,6 +20,7 @@ const props = defineProps({
     default: '',
   },
   required: Boolean,
+  invalid: Boolean,
   borderless: Boolean,
   transparent: Boolean,
   ctrlKFocus: Boolean,
@@ -46,6 +47,10 @@ const inputElClass = computed(() => {
 
   if (props.icon) {
     base.push('pl-10')
+  }
+
+  if (props.invalid) {
+    base.push('border-bad focus:border-bad focus:ring-bad/20')
   }
 
   return base

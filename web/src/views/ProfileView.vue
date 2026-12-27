@@ -180,9 +180,22 @@ function linkGoogleAccount() {
   void promptGoogleCredential(
     clientId,
     async (token) => {
-      googleBusy.value = true
       googleError.value = ''
       googleSuccess.value = ''
+
+      const googleAccountEmail = getGoogleCredentialEmail(token)
+      const accountEmail = (user.value?.email || sessionUser.value?.email || '').trim()
+
+      if (
+        googleAccountEmail &&
+        accountEmail &&
+        googleAccountEmail.trim().toLowerCase() !== accountEmail.toLowerCase()
+      ) {
+        googleError.value = `Use uma conta Google com o mesmo e-mail da sua conta EHS (${accountEmail}).`
+        return
+      }
+
+      googleBusy.value = true
 
       try {
         const message = await linkGoogle(token)

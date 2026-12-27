@@ -81,13 +81,18 @@ export async function signIn({ email, password }: SignInPayload) {
   }
 }
 
-export async function signInWithGoogle(idToken: string) {
+export async function signInWithGoogle(idToken: string, password?: string) {
   try {
-    const response = await authApi().post(
-      '/auth/login',
-      { tokenGmail: idToken, app: 'ADMIN' },
-      { skipAuthRedirect: true },
-    )
+    const payload: { tokenGmail: string; password?: string; app: string } = {
+      tokenGmail: idToken,
+      app: 'ADMIN',
+    }
+
+    if (password) {
+      payload.password = password
+    }
+
+    const response = await authApi().post('/auth/login', payload, { skipAuthRedirect: true })
     const user = response.data?.data as AuthUser
 
     saveSession(user)
