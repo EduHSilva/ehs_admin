@@ -9,12 +9,14 @@ type SubscriptionLike = {
 export const PLAN_LABELS: Record<string, string> = {
   FINANCES: 'Finanças',
   BUDGETS: 'Orçamentos',
+  FITNESS: 'Fitness',
   ALL: 'Tudo',
 }
 
 export const PLAN_OPTIONS = [
   { value: 'FINANCES', label: 'Finanças' },
   { value: 'BUDGETS', label: 'Orçamentos' },
+  { value: 'FITNESS', label: 'Fitness' },
   { value: 'ALL', label: 'Tudo' },
 ]
 

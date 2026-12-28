@@ -25,6 +25,14 @@ export default defineNuxtConfig({
   ssr: false,
   app: {
     baseURL: appBaseURL,
+    head: {
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: `${appBaseURL}favicon.svg` },
+        { rel: 'icon', href: `${appBaseURL}favicon.ico`, sizes: '32x32' },
+        { rel: 'apple-touch-icon', href: `${appBaseURL}apple-touch-icon.png` },
+      ],
+      htmlAttrs: { lang: 'pt-BR' },
+    },
   },
   modules: ['@pinia/nuxt'],
   css: ['~/src/css/main.css'],
